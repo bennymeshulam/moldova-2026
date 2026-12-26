@@ -1,526 +1,112 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>קישינב 2026 - חמישה גברים</title>
-<style>
-  :root{
-    --bg:#0F1923; --card:#1A2635; --text:#F0EDE8; --accent:#F4A261;
-    --muted:#8FA3B8; --line:#2A3A4D; --warn:#E76F51; --ok:#2A9D8F;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{
-    background:var(--bg); color:var(--text);
-    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-    line-height:1.6; padding-bottom:60px;
-  }
-  header{
-    background:var(--card); padding:20px 16px; border-bottom:1px solid var(--line);
-    position:sticky; top:0; z-index:100;
-  }
-  header h1{font-size:1.4em; color:var(--accent);}
-  header .sub{color:var(--muted); font-size:0.9em; margin-top:4px;}
-  .infobar{
-    background:#141F2B; padding:14px 16px; display:flex; flex-wrap:wrap; gap:10px;
-    font-size:0.85em; border-bottom:1px solid var(--line);
-  }
-  .infobar .pill{
-    background:var(--card); border:1px solid var(--line); border-radius:20px;
-    padding:6px 12px; color:var(--muted);
-  }
-  .infobar .pill b{color:var(--text);}
-  .infobar .pill.warn{border-color:var(--warn); color:var(--warn);}
-  nav{
-    display:flex; overflow-x:auto; background:var(--card); border-bottom:1px solid var(--line);
-    position:sticky; top:0; z-index:99;
-  }
-  nav button{
-    flex:1; min-width:70px; background:none; border:none; color:var(--muted);
-    padding:14px 6px; font-size:0.95em; cursor:pointer; border-bottom:3px solid transparent;
-    white-space:nowrap;
-  }
-  nav button.active{color:var(--accent); border-bottom:3px solid var(--accent);}
-  main{padding:16px; max-width:720px; margin:0 auto;}
-  .tab{display:none;}
-  .tab.active{display:block;}
-  .day-card{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    margin-bottom:18px; overflow:hidden;
-  }
-  .day-head{
-    background:linear-gradient(90deg, rgba(244,162,97,0.15), transparent);
-    padding:14px 16px; border-bottom:1px solid var(--line);
-  }
-  .day-head .num{color:var(--accent); font-size:0.8em; font-weight:bold;}
-  .day-head h2{font-size:1.15em; margin-top:2px;}
-  .day-head .date{color:var(--muted); font-size:0.85em;}
-  .activity{
-    padding:14px 16px; border-bottom:1px solid var(--line);
-  }
-  .activity:last-child{border-bottom:none;}
-  .activity .time{
-    color:var(--accent); font-weight:bold; font-size:0.95em; display:inline-block; min-width:55px;
-  }
-  .activity .name{font-weight:bold; font-size:1.05em;}
-  .activity .note{color:var(--muted); font-size:0.9em; margin-top:6px;}
-  .act-optional{
-    background:rgba(244,162,97,0.15); color:var(--accent); font-size:0.75em;
-    padding:2px 8px; border-radius:10px; margin-right:6px;
-  }
-  .travel-time{
-    color:var(--ok); font-size:0.8em; margin-top:4px; display:block;
-  }
-  .waze-btn{
-    display:inline-block; margin-top:8px; background:var(--accent); color:#1a1a1a;
-    text-decoration:none; padding:6px 14px; border-radius:8px; font-size:0.85em; font-weight:bold;
-  }
-  .est-tag{
-    background:rgba(231,111,81,0.15); color:var(--warn); font-size:0.75em;
-    padding:2px 8px; border-radius:8px; display:inline-block; margin-top:6px;
-  }
-  .card{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:16px; margin-bottom:14px;
-  }
-  .card h3{color:var(--accent); font-size:1.1em; margin-bottom:6px;}
-  .card .addr{color:var(--muted); font-size:0.85em; margin-bottom:4px;}
-  .card .desc{font-size:0.92em; margin-top:6px;}
-  .warn-box{
-    background:rgba(231,111,81,0.1); border:1px solid var(--warn); border-radius:10px;
-    padding:12px 14px; margin-bottom:14px; font-size:0.9em;
-  }
-  .warn-box b{color:var(--warn);}
-  footer.notes{
-    background:var(--card); border:1px solid var(--line); border-radius:14px;
-    padding:16px; margin-top:20px;
-  }
-  footer.notes h3{color:var(--accent); margin-bottom:8px;}
-  footer.notes ul{padding-right:20px; font-size:0.9em;}
-  footer.notes li{margin-bottom:6px;}
-</style>
-</head>
-<body>
-
-<header>
-  <h1>🇲🇩 קישינב 2026</h1>
-  <div class="sub">חמישה גברים | רביעי 26.8.2026 – ראשון 30.8.2026</div>
-</header>
-
-<div class="infobar">
-  <div class="pill">🏨 <b>Roxen Hotel</b> (26–31.8)</div>
-  <div class="pill">🚗 <b>Sixt</b> - רכב 7 מקומות | איסוף 26/8 20:00 KIV | החזרה 30/8 23:00</div>
-  <div class="pill warn">🚨 0.0% אלכוהול בנהיגה - אכיפה קפדנית</div>
-</div>
-
-<nav>
-  <button class="tabbtn active" data-tab="trip">🗓️ טיול</button>
-  <button class="tabbtn" data-tab="food">🍽️ אוכל</button>
-  <button class="tabbtn" data-tab="recommended">⭐ מומלצות</button>
-  <button class="tabbtn" data-tab="attractions">🎯 אטרקציות</button>
-  <button class="tabbtn" data-tab="shopping">🛒 קניות</button>
-  <button class="tabbtn" data-tab="rain">🌧️ גשם</button>
-</nav>
-
-<main>
-
-<!-- ===================== TAB: טיול ===================== -->
-<div class="tab active" id="trip">
-
-  <div class="warn-box">
-    <b>⚠️ חוק ברזל:</b> גבול אלכוהול בדם במולדובה הוא 0.0% - אפס סובלנות, כולל לתיירים. הענישה כוללת קנסות גבוהים ואף מאסר. בכל ערב שבו שותים - הרכב נשאר בחניית המלון והחזרה במונית בלבד.
-  </div>
-
-  <!-- DAY 1 -->
-  <div class="day-card">
-    <div class="day-head">
-      <div class="num">יום 1</div>
-      <h2>נחיתה: בשר טוב וקזינו ראשוני</h2>
-      <div class="date">רביעי, 26.8.2026</div>
-    </div>
-
-    <div class="activity">
-      <span class="time">20:00</span>
-      <div class="name">איסוף רכב שכור - Sixt, שדה התעופה קישינב (KIV)</div>
-      <div class="note">רכב 7 מקומות, מושלם ל-5 גברים עם מזוודות. מספר הזמנה: <span class="est-tag">לא צוין - יש להשלים</span></div>
-      <a class="waze-btn" href="https://waze.com/ul?q=Chisinau%20International%20Airport%20KIV" target="_blank">📍 ניווט בוויז</a>
-    </div>
-
-    <div class="activity">
-      <span class="time">~20:35</span>
-      <div class="name">צ'ק-אין ב-Roxen Hotel</div>
-      <div class="note">נסיעה מהשדה למלון <span class="est-tag">הערכה - לא מאומת, כ-20 ק"מ / כ-25 דק'</span>. משאירים את הרכב בחניית המלון (לוודא מראש חנייה שמורה לרכב 7 מקומות).</div>
-      <span class="travel-time">🚗 כ-25 דקות משדה התעופה KIV</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Roxen%20Hotel%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-
-    <div class="activity">
-      <span class="time">21:15</span>
-      <div class="name">ארוחת ערב - Taproom by Litra & Friends</div>
-      <div class="note">פאב-מסעדה זורם, פתוח עד 00:00, בלי קוד לבוש. המבורגרים, כנפיים ו-Pulled Pork לצד מבחר בירות בוטיק גדול. כתובת: Bulevardul Ștefan cel Mare și Sfînt 128.</div>
-      <span class="travel-time">🚕 מונית כ-5 דקות מהמלון</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Bulevardul%20%C8%98tefan%20cel%20Mare%20%C8%99i%20Sf%C3%AEnt%20128%2C%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-
-    <div class="activity">
-      <span class="time">23:30</span>
-      <div class="name">Nuovo Casino</div>
-      <div class="note">בתוך מלון Radisson Blu Leogrand במרכז העיר (Strada Mitropolit Varlaam 77). <b>פתוח 24/7</b> - מאומת. רולטות, בלאק ג'ק ופוקר, הימור מינימלי מ-1$. <b>חובה להביא דרכונים פיזיים לכניסה.</b></div>
-      <span class="travel-time">🚶 הליכה קצרה / מונית כ-2 דקות מהמסעדה</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Radisson%20Blu%20Hotel%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-  </div>
-
-  <!-- DAY 2 -->
-  <div class="day-card">
-    <div class="day-head">
-      <div class="num">יום 2</div>
-      <h2>אקסטרים בשטח, יום העצמאות ובשר משובח</h2>
-      <div class="date">חמישי, 27.8.2026 - יום העצמאות של מולדובה</div>
-    </div>
-
-    <div class="activity">
-      <span class="time">10:00</span>
-      <div class="name">טיול שטח - Wildtrack Moldova</div>
-      <div class="note">אזור אורחיי הישן (Orheiul Vechi). הוזמנו 2 רכבי שטח (אחד ל-3 נוסעים, אחד ל-2) בעלות 15,000 MDL כולל ארוחת צהריים מסורתית. <span class="est-tag">מחיר לפי הזמנה קיימת - לא נבדק מול מקור רשמי נוסף</span></div>
-      <span class="travel-time">🚗 כ-45 דקות נסיעה מהמלון</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Orheiul%20Vechi%20Moldova" target="_blank">📍 ניווט בוויז</a>
-    </div>
-
-    <div class="activity">
-      <span class="time">16:00</span>
-      <div class="name">חגיגות יום העצמאות - Piața Marii Adunări Naționale</div>
-      <div class="note">חזרה למלון (החניית הרכב שוב בחניית Roxen), ויציאה ברגל לכיכר המרכזית. הופעות חיות, שווקים מקומיים, דוכני אלכוהול ואוכל רחוב. יום עמוס בקהל - צפי לצפיפות רבה.</div>
-      <span class="travel-time">🚶 הליכה מהמלון</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Pia%C8%9Ba%20Marii%20Adun%C4%83ri%20Na%C8%9Bionale%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-
-    <div class="activity">
-      <span class="time">20:30</span>
-      <div class="name">ארוחת ערב - Grill House</div>
-      <div class="note">מסעדת בשרים וסטייקים קלאסית במרכז העיר. כתובת: Strada Vasile Alecsandri 24. <b>חובה להזמין מקום מראש</b> בגלל עומס חג העצמאות.</div>
-      <span class="travel-time">🚶 הליכה מהכיכר</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Strada%20Vasile%20Alecsandri%2024%2C%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-  </div>
-
-  <!-- DAY 3 -->
-  <div class="day-card">
-    <div class="day-head">
-      <div class="num">יום 3</div>
-      <h2>יום הפינוק, הבשר וחיי הלילה</h2>
-      <div class="date">שישי, 28.8.2026</div>
-    </div>
-
-    <div class="activity">
-      <span class="time">10:00</span>
-      <div class="name">ספא ובנייה ביער - Woloshin banya</div>
-      <div class="note">כתובת מדויקת (מאומתת): Stradela 1 Codrilor 44, Durlești. סאונת עצים מסורתית, טיפולי זרדים ("veniki"), עיסויים ובריכות טבעיות. שעות פעילות כלליות ~10:00-22:00. <b>הזמן בגדי ים וכפכפים.</b> הזמנה מראש חובה בטלפון: +373 691 11 314 - מינימום הזמנה 3 שעות ("בית קטן", עד 6 אנשים) או 5 שעות ("בית גדול"), הסשן האחרון וההארכה עד 23:00.</div>
-      <span class="travel-time">🚗 נסיעה מהמלון <span class="est-tag">זמן נסיעה מדויק - הערכה, לא נמדד ב-Waze בפועל</span></span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Stradela%201%20Codrilor%2044%2C%20Durle%C8%99ti%2C%20Moldova" target="_blank">📍 ניווט בוויז</a>
-    </div>
-
-    <div class="activity">
-      <span class="time">20:30</span>
-      <div class="name">ארוחת ערב - Pegas Terrace & Restaurant</div>
-      <div class="note">מסעדת הבשרים והסטייקים היוקרתית והנחשבת ביותר בעיר. כתובת: Strada Albișoara 20/1. מרפסת קיץ. <b>חובה להזמין מקום מראש לימי שישי.</b></div>
-      <span class="travel-time">🚗 חזרה מ-Durlești, כ-20 דקות</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Strada%20Albi%C8%99oara%2020%2F1%2C%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-
-    <div class="activity">
-      <span class="time">22:30</span>
-      <div class="name">Up & Down Club <span class="act-optional">חלק 1 מהלילה</span></div>
-      <div class="note">מועדון החשפנות המוביל בקישינב. כתובת מאומתת: Strada Vlaicu Pârcălab 52 (upandown.md). שעות פעילות מאומתות: <b>22:00-05:00 כל יום</b>. חדרי VIP לעירום מלא בעלות 600–800 MDL לרבע שעה. <b>התנהלות כספית:</b> להגיע עם 1,500–2,000 MDL במזומן בשטרות קטנים (50/100 לאו) לטיפים וחדרים. משקה לבחורה ("Lady's Drink") עולה 300–400 MDL - לקבוע גבול מראש. חל איסור נגיעה ברחבה הציבורית. <span class="est-tag">מחירי VIP - לפי מקור המידע המקורי, לא אומתו מול האתר הרשמי</span></div>
-      <span class="travel-time">🚕 מונית קצרה מהמלון (הרכב השכור נשאר בחניית Roxen)</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Strada%20Vlaicu%20P%C3%A2rc%C4%83lab%2052%2C%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-
-    <div class="activity">
-      <span class="time">01:15</span>
-      <div class="name">Hype Night Club / Icon <span class="act-optional">חלק 2 מהלילה</span></div>
-      <div class="note">מתחם המועדונים המרכזי, רחוב Albișoara 4 (מאומת - שני המועדונים באותה כתובת). <b>חשוב: Hype פתוח רק בימי שישי-שבת, 23:00-05:00</b> - מאומת, מתאים בדיוק ליום שישי שלכם. יש "face control" קפדני בכניסה (כולל אכיפת קוד לבוש על נעליים) - ביקורות מזהירות מדחייה גם עם שולחן מוזמן. מומלץ לשריין שולחן VIP מראש באינסטגרם <b>hypewithus</b>. קוד לבוש אלגנטי (21+ לגברים, בלי לבוש ספורטיבי). ללא שולחן - מומלץ להתפצל לזוג/שלישייה בכניסה.</div>
-      <span class="travel-time">🚕 מונית מ-Up & Down Club</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Strada%20Albi%C8%99oara%204%2C%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-  </div>
-
-  <!-- DAY 4 -->
-  <div class="day-card">
-    <div class="day-head">
-      <div class="num">יום 4</div>
-      <h2>פארק מים, שף על הגג וערב קזינו גדול</h2>
-      <div class="date">שבת, 29.8.2026</div>
-    </div>
-
-    <div class="activity">
-      <span class="time">10:00</span>
-      <div class="name">פארק מים - Vara Vara Aquacity</div>
-      <div class="note">הפארק הגדול במולדובה. כתובת מאומתת: 42/2 Mihail Sadoveanu str. שעות פעילות מאומתות (אתר רשמי varavara.md): <b>10:00–19:00</b>, איזור הרלקס עד 22:00 (הארכה עד 22:00 בתשלום נוסף 250 MDL למבוגר בימים חמישי-ראשון). 11 מגלשות מהירות, בריכת גלים ענקית, ברים על המים. מחיר כניסה ליום מלא - <span class="est-tag">כ-30 יורו (~580 MDL) לפי ביקורת מבקרים, לא מהמחירון הרשמי - לאמת ב-varavara.md לפני היציאה</span></div>
-      <span class="travel-time">🚗 נסיעה עם הרכב השכור מהמלון</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=42%2F2%20Mihail%20Sadoveanu%2C%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-
-    <div class="activity">
-      <span class="time">20:30</span>
-      <div class="name">ארוחת ערב - Zaxi Fun & Finest</div>
-      <div class="note">מסעדת שף אסיאטית מודרנית על גג מלון Radisson. כתובת: Strada Mitropolit Varlaam 77. קוקטיילים, סושי ונוף פנורמי על העיר.</div>
-      <span class="travel-time">🚗 חזרה לעיר מהפארק</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Strada%20Mitropolit%20Varlaam%2077%2C%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-
-    <div class="activity">
-      <span class="time">23:00</span>
-      <div class="name">XO Casino Club</div>
-      <div class="note">קזינו פרימיום נחשב, כולל משקאות ואוכל חופשי לשחקנים בשולחנות, פתוח 24/7. <b>חובה להביא דרכונים פיזיים.</b> <span class="est-tag">⚠️ כתובת לא ודאית - מקורות שונים נותנים 3 כתובות שונות (Strada București 68 / Renasterii St 12/1 / בשדרת Ștefan cel Mare). מומלץ להתקשר ולוודא כתובת מדויקת לפני היציאה: +373 22 211 800</span></div>
-      <span class="travel-time">🚕 מונית מהמסעדה</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=XO%20Casino%20Club%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-  </div>
-
-  <!-- DAY 5 -->
-  <div class="day-card">
-    <div class="day-head">
-      <div class="num">יום 5</div>
-      <h2>סגירה מולדובית יוקרתית והחזרת הרכב</h2>
-      <div class="date">ראשון, 30.8.2026</div>
-    </div>
-
-    <div class="activity">
-      <span class="time">12:00–18:00</span>
-      <div class="name">זמן חופשי <span class="act-optional">אופציה</span></div>
-      <div class="note">סיבוב קניות ומזכרות במרכז העיר, או מנוחה בבריכה הפנימית של Roxen Hotel.</div>
-    </div>
-
-    <div class="activity">
-      <span class="time">20:30</span>
-      <div class="name">ארוחת ערב חגיגית - Fuior Gourmet</div>
-      <div class="note">מסעדת הדגל לסיום הטיול. כתובת: Strada Aleksandr Pușkin 30. מטבח מולדובי מודרני משודרג, בשרים משובחים ויינות מקומיים.</div>
-      <a class="waze-btn" href="https://waze.com/ul?q=Strada%20Aleksandr%20Pu%C8%99kin%2030%2C%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-    </div>
-
-    <div class="activity">
-      <span class="time">22:30</span>
-      <div class="name">נסיעה לשדה התעופה + החזרת הרכב</div>
-      <div class="note">תדלוק מיכל מלא לפני ההחזרה. החזרת הרכב ל-Sixt בשעה 23:00 בדיוק לפני הטיסה.</div>
-      <span class="travel-time">🚗 כ-20 דקות נסיעה מהמסעדה</span>
-      <a class="waze-btn" href="https://waze.com/ul?q=Chisinau%20International%20Airport%20KIV" target="_blank">📍 ניווט בוויז</a>
-    </div>
-  </div>
-
-</div>
-
-<!-- ===================== TAB: אוכל ===================== -->
-<div class="tab" id="food">
-
-  <div class="card">
-    <h3>Taproom by Litra & Friends <span style="color:var(--ok); font-size:0.7em;">✓ 4.8/5 (50 ביקורות, Tripadvisor)</span></h3>
-    <div class="addr">📍 Bulevardul Ștefan cel Mare și Sfînt 128, Chisinau</div>
-    <div class="desc">#15 מתוך 362 מסעדות בקישינב. פאב-מסעדה זורם ולא קשוח, בלי קוד לבוש, פתוח עד 00:00. המבורגרים, כנפיים ו-Pulled Pork, מבחר בירות בוטיק גדול (20+ על ברז).</div>
-  </div>
-
-  <div class="card">
-    <h3>Grill House <span style="color:var(--ok); font-size:0.7em;">✓ 4.5/5 (269 ביקורות, Tripadvisor)</span></h3>
-    <div class="addr">📍 Strada Vasile Alecsandri 24, Chisinau</div>
-    <div class="desc">#9 מתוך 352 מסעדות בקישינב. מסעדת בשרים וסטייקים קלאסית וחזקה במרכז העיר, גריל ג'וספר. <b>הזמנה מראש חובה</b> - נמצא ליד ציר החגיגות הראשי, צפי לעומס.</div>
-  </div>
-
-  <div class="card">
-    <h3>Pegas Terrace & Restaurant <span style="color:var(--ok); font-size:0.7em;">✓ 4.3/5 (540 ביקורות, Tripadvisor)</span></h3>
-    <div class="addr">📍 Strada Albișoara 20/1, Chisinau</div>
-    <div class="desc">מסעדה יוקרתית ונחשבת לבשרים וסטייקים ומטבח אירופאי-בינלאומי בעיר. פתוחה עד חצות (יש דיווחים גם על 24/7). מרפסת קיץ. <b>הזמנה מראש חובה לימי שישי.</b></div>
-  </div>
-
-  <div class="card">
-    <h3>Zaxi Fun & Finest <span style="color:var(--ok); font-size:0.7em;">✓ 4.3/5 (137-1409 ביקורות)</span></h3>
-    <div class="addr">📍 Strada Mitropolit Varlaam 77, Chisinau (קומה 8, מלון Radisson Blu Leogrand)</div>
-    <div class="desc">מטבח שף אסיאטי מודרני, קוקטיילים, סושי, נוף פנורמי על העיר. מוזיקה חיה ו-DJ אחרי 23:00.</div>
-  </div>
-
-  <div class="card">
-    <h3>Fuior Gourmet <span style="color:var(--ok); font-size:0.7em;">✓ 4.5-4.6/5 (Tripadvisor)</span></h3>
-    <div class="addr">📍 Strada Aleksandr Pușkin 30, Chisinau</div>
-    <div class="desc">מטבח מולדובי מודרני משודרג, בשרים משובחים, יינות מקומיים - מסעדת הדגל לסגירת הטיול. נחשבת לאחת המסעדות הטובות בעיר, אך גם מהיקרות.</div>
-  </div>
-</div>
-
-<!-- ===================== TAB: מומלצות ===================== -->
-<div class="tab" id="recommended">
-
-  <div class="warn-box">
-    ⭐ <b>מקומות אותנטיים נוספים</b> - לא נכללים בלו"ז הקיים, אך מומלצים כחלופה או ליום החופשי בראשון. נבחרו במיוחד כי מקומיים אוכלים בהם, לא ליד אתרים תיירותיים מרכזיים.
-  </div>
-
-  <div class="card">
-    <h3>La Taifas <span style="color:var(--ok); font-size:0.7em;">✓ מוסד מקומי מוכר</span></h3>
-    <div class="addr">📍 מרכז קישינב</div>
-    <div class="desc">מסעדה מולדובית מסורתית בעיצוב בית איכר - הכי אותנטית שיש בעיר לפי ביקורות רבות. זעמה, מאמאליגה, נקניקיות מיצי, יינות בית. מוזיקה חיה, צוות בלבוש מסורתי. <span class="est-tag">דירוג מספרי מדויק לא אומת - מוזכר בעקביות כאחת המסעדות המולדוביות האותנטיות המובילות בעיר</span></div>
-  </div>
-
-  <div class="card">
-    <h3>Vatra Neamului <span style="color:var(--ok); font-size:0.7em;">✓ 4.0/5 (199 ביקורות, Tripadvisor)</span></h3>
-    <div class="addr">📍 20B Strada Aleksandr Pușkin, Chisinau (ליד Fuior Gourmet)</div>
-    <div class="desc">מסעדה מולדובית-רומנית מסורתית, כמה חדרי אוכל בעיצוב שונה. תוכיטורה (תבשיל חזיר), זעמה, מוזיקה חיה בערב. מחירים גבוהים מהממוצע בעיר אך איכות מוכחת.</div>
-  </div>
-
-  <div class="card">
-    <h3>Carpe Diem <span style="font-size:0.7em; color:var(--muted);">לא אומת מספרית</span></h3>
-    <div class="addr">📍 המרכז ההיסטורי, קישינב</div>
-    <div class="desc">אווירה נעימה ומטבח מולדובי מסורתי - צ'ורבה דה בורטה (מרק קרביים), שובה (סלט סלק וסלמון), מגשי בשרים וגבינות. מומלץ באתרי ריכוז מקומיים.</div>
-  </div>
-
-  <div class="card">
-    <h3>Eli-Pili <span style="font-size:0.7em; color:var(--muted);">לא אומת מספרית</span></h3>
-    <div class="addr">📍 קישינב, מבנה לופט</div>
-    <div class="desc">מקום מקומי אמיתי עם שירות טוב - מטבח מולדובי, אוקראיני ורוסי. הפלימני (כיסוני בצק) מומלצים במיוחד. מומלץ באתר SpottedByLocals - "דלג על מלכודות התיירים".</div>
-  </div>
-
-  <div class="warn-box">
-    💡 <b>טיפ:</b> La Taifas ו-Vatra Neamului הן חלופות מצוינות ל"מסעדת בשרים נוספת" אם רוצים מנוחה מהמסעדות היוקרתיות שכבר בלו"ז, או ליום החופשי של יום ראשון (12:00-18:00).
-  </div>
-</div>
-
-<!-- ===================== TAB: אטרקציות ===================== -->
-<div class="tab" id="attractions">
-
-  <div class="card">
-    <h3>🚙 Wildtrack Moldova - טיול שטח</h3>
-    <div class="addr">📍 אזור אורחיי הישן (Orheiul Vechi) - כ-45 דקות-שעה נסיעה מקישינב, מאומת כללית מול מקורות טיולים לאזור</div>
-    <div class="desc">2 רכבי שטח הוזמנו מראש (אחד ל-3 נוסעים, אחד ל-2) בעלות כוללת 15,000 MDL, כולל ארוחת צהריים מסורתית. <span class="est-tag">לא נמצא אתר/עסק עצמאי בשם "Wildtrack Moldova" בחיפוש מקוון - הפרטים לפי ההזמנה הקיימת בלבד. מומלץ לוודא עם מבצע ההזמנה: שם החברה, איש קשר, ומשך הפעילות בפועל</span></div>
-  </div>
-
-  <div class="card">
-    <h3>🎉 חגיגות יום העצמאות - Piața Marii Adunări Naționale</h3>
-    <div class="addr">📍 הכיכר המרכזית, קישינב</div>
-    <div class="desc">27.8.2026 - יום העצמאות הרשמי של מולדובה. הופעות חיות, שווקים, דוכני אוכל ואלכוהול. צפי לצפיפות גבוהה מהרגיל.</div>
-  </div>
-
-  <div class="card">
-    <h3>♨️ Woloshin banya <span style="color:var(--ok); font-size:0.7em;">✓ מאומת</span></h3>
-    <div class="addr">📍 Stradela 1 Codrilor 44, Durlești | ☎️ +373 691 11 314</div>
-    <div class="desc">סאונת עצים מסורתית, טיפולי זרדים ("veniki"), עיסויים ובריכות טבעיות. שעות פעילות כלליות ~10:00–22:00, הסשן האחרון וההארכה עד 23:00. מינימום הזמנה: 3 שעות ("בית קטן", עד 6 אנשים) או 5 שעות ("בית גדול"). <b>הזמנה טלפונית מראש חובה</b>. ביטול פחות מ-72 שעות מראש - חילוט מקדמה.</div>
-  </div>
-
-  <div class="card">
-    <h3>🌊 Vara Vara Aquacity <span style="color:var(--ok); font-size:0.7em;">✓ מאומת</span></h3>
-    <div class="addr">📍 42/2 Mihail Sadoveanu str, Chisinau | ☎️ +373 79 88 99 66</div>
-    <div class="desc">פארק המים הגדול במולדובה - 11 מגלשות מהירות, בריכת גלים ענקית (עד 2 מטר גובה גל), חוף באורך מגרש כדורגל. שעות פעילות באוגוסט (אתר רשמי varavara.md): <b>10:00–19:00</b>, איזור הרלקס עד 22:00. הארכה לאיזור המלא עד 22:00 עולה 250 MDL למבוגר (בתשלום נוסף, ימי חמישי-ראשון). מחיר כניסה ליום מלא - <span class="est-tag">כ-30 יורו (~580 MDL) לפי ביקורת מבקרים - לא מהמחירון הרשמי, לאמת ב-varavara.md</span></div>
-  </div>
-
-  <div class="card">
-    <h3>🎰 Nuovo Casino <span style="color:var(--ok); font-size:0.7em;">✓ מאומת</span></h3>
-    <div class="addr">📍 Strada Mitropolit Varlaam 77, בתוך מלון Radisson Blu Leogrand</div>
-    <div class="desc">קזינו יוקרתי, פתוח 24/7. רולטות, בלאק ג'ק ופוקר, הימור מינימלי מ-1$ לשולחן. <b>חובה דרכון פיזי בכניסה.</b></div>
-  </div>
-
-  <div class="card">
-    <h3>🎰 XO Casino Club <span style="color:var(--warn); font-size:0.7em;">⚠️ כתובת לא ודאית</span></h3>
-    <div class="addr">📍 מקורות שונים: Strada București 68 / Renasterii St 12/1 / שדרת Ștefan cel Mare | ☎️ +373 22 211 800</div>
-    <div class="desc">קזינו פרימיום נחשב, פתוח 24/7, כולל משקאות ואוכל חופשי לשחקנים בשולחנות. <b>חובה דרכון פיזי בכניסה.</b> <span class="est-tag">3 מקורות עצמאיים נתנו 3 כתובות שונות - מומלץ להתקשר ולוודא לפני היציאה מהמלון</span></div>
-  </div>
-
-  <div class="card">
-    <h3>🍸 Up & Down Club <span style="color:var(--ok); font-size:0.7em;">✓ מאומת</span></h3>
-    <div class="addr">📍 Strada Vlaicu Pârcălab 52, Chisinau | ☎️ +373 785 54 466 | upandown.md</div>
-    <div class="desc">מועדון החשפנות המוביל בקישינב, דירוג 4.4-4.5/5 (מעל 100 ביקורות). שעות: <b>22:00-05:00 כל יום</b>. חדרי VIP לעירום מלא: 600–800 MDL לרבע שעה. משקה לבחורה ("Lady's Drink"): 300–400 MDL - לקבוע גבול מראש. איסור נגיעה ברחבה הציבורית. להגיע עם 1,500–2,000 MDL מזומן בשטרות קטנים לטיפים. <span class="est-tag">מחירי ה-VIP הספציפיים לא אומתו מול האתר הרשמי</span></div>
-  </div>
-
-  <div class="card">
-    <h3>🪩 Hype Night Club / Icon <span style="color:var(--ok); font-size:0.7em;">✓ מאומת</span></h3>
-    <div class="addr">📍 Strada Albișoara 4, Chisinau (שני המועדונים באותה כתובת)</div>
-    <div class="desc">מתחם המועדונים המרכזי של העיר. <b>Hype פתוח רק בימי שישי-שבת, 23:00-05:00</b> - מתאים בדיוק ליום שישי 28/8. דירוג מעורב (3.7/5, 163 ביקורות) - ביקורות רבות מתלוננות על "face control" קפדני וסירובי כניסה גם עם הזמנה. שולחן VIP מומלץ לשריין מראש באינסטגרם <b>hypewithus</b>. קוד לבוש אלגנטי, 21+ לגברים, בלי לבוש ספורטיבי - כולל נעליים מתאימות.</div>
-  </div>
-</div>
-
-<!-- ===================== TAB: קניות ===================== -->
-<div class="tab" id="shopping">
-
-  <div class="warn-box">
-    💱 <b>חשוב:</b> להמיר שקלים בישראל לדולרים או אירו במזומן (שטרות נקיים וחדשים של 50 ו-100). <b>אין להביא שקלים למולדובה</b> - אין להם ביקוש להחלפה.
-  </div>
-
-  <div class="card">
-    <h3>💵 Deghest Schimb Valutar</h3>
-    <div class="addr">📍 Strada Ștefan cel Mare și Sfînt 64, Chisinau</div>
-    <div class="desc">נקודת החלפת מטבע בשדרה המרכזית, 0% עמלה, שערים מצוינים ואמינים.</div>
-    <a class="waze-btn" href="https://waze.com/ul?q=Strada%20%C8%98tefan%20cel%20Mare%20%C8%99i%20Sf%C3%AEnt%2064%2C%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-  </div>
-
-  <div class="card">
-    <h3>🏦 סניפי בנק maib</h3>
-    <div class="addr">📍 Strada Ștefan cel Mare și Sfînt 134, Chisinau</div>
-    <div class="desc">אופציה בטוחה ב-100% להחלפת מטבע, לצד הבנקים. שער ממוצע: כ-1,720 MDL ל-100 דולר.</div>
-    <a class="waze-btn" href="https://waze.com/ul?q=Strada%20%C8%98tefan%20cel%20Mare%20%C8%99i%20Sf%C3%AEnt%20134%2C%20Chisinau" target="_blank">📍 ניווט בוויז</a>
-  </div>
-
-  <div class="card">
-    <h3>💳 אשראי</h3>
-    <div class="desc">מתקבל ב-Sixt, במלון Roxen, ב-Hype Night Club ובמסעדות היוקרה (Zaxi, Pegas, Fuior). מומלץ לא לשחרר את הכרטיס מהעיניים ולבקש מסוף אלחוטי לשולחן.</div>
-  </div>
-
-  <div class="card">
-    <h3>🛍️ זמן חופשי לקניות - יום ראשון 12:00–18:00</h3>
-    <div class="desc">מרכז העיר (שדרת Ștefan cel Mare) מרוכז בחנויות, בוטיקים ובתי קפה - אפשר לשלב עם ההליכה לחילופי המטבע.</div>
-  </div>
-</div>
-
-<!-- ===================== TAB: גשם ===================== -->
-<div class="tab" id="rain">
-
-  <div class="card">
-    <h3>🌦️ מזג אוויר</h3>
-    <div class="desc">
-      תחזית ל-Roxen Hotel / מרכז קישינב:
-      <a href="https://www.accuweather.com/en/md/chisinau/324505/weather-forecast/324505" target="_blank" style="color:var(--accent);">AccuWeather - Chisinau</a>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>♨️ תוכנית גיבוי - Woloshin banya</h3>
-    <div class="desc">אם יום הספא (יום 3) נופל בגשם - זו בכל מקרה פעילות מקורה לחלוטין, כולל אזורי ישיבה מקורים ביער. לא נדרש שינוי תוכנית.</div>
-  </div>
-
-  <div class="card">
-    <h3>🎰 קזינו כתחליף מקורה</h3>
-    <div class="desc">Nuovo Casino ו-XO Casino Club הם מבנים סגורים לחלוטין - אופציה מצוינת להעביר חלק ניכר מהערב תחתם אם מזג האוויר בחוץ גרוע.</div>
-  </div>
-
-  <div class="card">
-    <h3>🌊 חלופה ל-Vara Vara Aquacity (יום גשום)</h3>
-    <div class="desc">פארק המים הוא בחלקו חיצוני - במקרה של גשם ביום 4, החלופה המומלצת היא לדחות את הפעילות ל-Woloshin banya (בתי ספא סגורים) או להישאר לפינוק בבריכה הפנימית של Roxen Hotel, ולעבור ישירות לתוכנית הערב (Zaxi + XO Casino).</div>
-  </div>
-
-  <div class="card">
-    <h3>🛍️ אופציה נוספת - קניון סגור</h3>
-    <div class="desc">MallDova או Shopping MallDova במרכז העיר - חלופה מקורה לזמן חופשי, <span class="est-tag">כתובת ושעות לא אומתו - לבדוק לפני הטיול</span></div>
-  </div>
-</div>
-
-</main>
-
-<footer class="notes" style="max-width:720px; margin:20px auto; margin-inline:16px;">
-  <h3>📋 הערות חשובות</h3>
-  <ul>
-    <li><b>אלכוהול ונהיגה:</b> גבול 0.0% מוחלט. בכל ערב שיש בו שתייה - הרכב נשאר בחניית Roxen Hotel, וההגעה/חזרה במונית בלבד.</li>
-    <li><b>דרכונים פיזיים:</b> חובה בכניסה לכל קזינו (Nuovo Casino, XO Casino Club) - לא מסתפקים בצילום.</li>
-    <li><b>הזמנות מראש:</b> Grill House ו-Pegas Terrace דורשות הזמנת מקום מראש, בייחוד סביב חג העצמאות (27.8) וימי שישי.</li>
-    <li><b>מזומן במועדוני לילה:</b> להגיע עם סכום מוגדר מראש בשטרות קטנים (50/100 MDL) - זה מונע חוסר שליטה על ההוצאה במהלך הערב.</li>
-    <li><b>פרטים שעדיין לא אומתו במלואם:</b> כתובת XO Casino Club (3 מקורות סותרים - להתקשר לוודא: +373 22 211 800), מחיר כניסה מדויק ל-Vara Vara Aquacity (~30 יורו לפי ביקורת, לא מהמחירון הרשמי), פרטי חברת "Wildtrack Moldova" (לא נמצא עסק עצמאי בשם זה בחיפוש), מספר הזמנת הרכב ב-Sixt.</li>
-    <li><b>Hype Night Club</b> פתוח רק בימי שישי-שבת 23:00-05:00 - מתאים בדיוק ליום שישי בלו"ז. יש אכיפת דרס-קוד קפדנית בכניסה, כולל נעליים.</li>
-    <li>לאחר סיום הטיול - להעלות את הגרסה הסופית של הקובץ גם ל-GitHub וגם לקבצי הפרויקט לשמירה וגיבוי.</li>
-  </ul>
-</footer>
-
+<html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>קישינב 2027 - טיול הורים</title><style>
+:root{--bg:#0F1923;--card:#1A2635;--text:#F0EDE8;--accent:#F4A261;--muted:#B3C2D1;--line:#2A3A4D;--warn:#F08A6E;--ok:#5CC8B8}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6;padding-bottom:50px}
+a{color:var(--accent)}a[href^="tel:"]{white-space:nowrap}
+header{background:var(--card);padding:20px 16px;border-bottom:1px solid var(--line)}header h1{font-size:1.45em;color:var(--accent);line-height:1.3}
+.sub{color:var(--muted);font-size:.95em;margin-top:4px}
+.infobar{background:#141F2B;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;font-size:.88em;border-bottom:1px solid var(--line)}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 12px;color:var(--muted)}.pill b{color:var(--text)}.pill.warn{border-color:var(--warn);color:var(--warn)}
+nav{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;height:56px}
+.main-tab-btn{flex:1;background:none;border:none;color:var(--muted);font:inherit;font-size:.82em;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;padding:0 2px}
+.main-tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+main{padding:0 16px;max-width:720px;margin:0 auto}.main-panel{display:none;padding-top:14px}.main-panel.active{display:block}#panel-itinerary{padding-top:0}
+#dayTabs{position:sticky;top:56px;z-index:20;background:var(--bg);padding:10px 0;display:flex;overflow-x:auto;gap:8px}
+.tab-btn{border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;border-radius:16px;padding:6px 14px;white-space:nowrap;font-size:.88em}
+.tab-btn.active{background:var(--accent);color:#1a1a1a;font-weight:700}
+.day-panel{scroll-margin-top:122px}.day-card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden}
+.day-head{background:rgba(244,162,97,.13);padding:14px 16px;border-bottom:1px solid var(--line)}.num{color:var(--accent);font-size:.85em;font-weight:700}.day-head h2{font-size:1.2em}.date{color:var(--muted);font-size:.9em}
+.activity{padding:16px;border-bottom:1px solid var(--line)}.activity:last-child{border-bottom:none}.time{color:var(--accent);font-weight:700}.name{font-weight:700;font-size:1.05em}
+.note{color:var(--muted);font-size:.94em;margin-top:6px}.acc{margin-top:8px;font-size:.92em;border-inline-start:3px solid var(--ok);padding-inline-start:10px}
+.travel-time{color:var(--ok);font-size:.9em;margin-top:8px;display:block}
+.act-optional{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:12px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.waze-btn,.map-btn{display:inline-block;text-decoration:none;padding:9px 16px;border-radius:10px;font:inherit;font-size:.9em;font-weight:700;cursor:pointer}
+.waze-btn{background:var(--accent);color:#1a1a1a;border:1px solid var(--accent)}.map-btn{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.est-tag{background:rgba(240,138,110,.14);color:var(--warn);font-size:.82em;padding:1px 8px;border-radius:8px;display:inline-block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}.card h3{color:var(--accent);font-size:1.1em}.addr{color:var(--muted);font-size:.9em}.desc{font-size:.95em;margin-top:6px}.sec{font-size:1.15em;margin:20px 0 10px}
+.warn-box{background:rgba(240,138,110,.1);border:1px solid var(--warn);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:.94em}
+.notes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:20px}.notes h3{color:var(--accent)}.notes h4{margin:16px 0 6px}.notes ul,.notes ol{padding-inline-start:24px;font-size:.94em}.notes li{margin-bottom:8px}
+.msg{white-space:pre-wrap;text-align:left;font-family:inherit;font-size:.85em;background:var(--bg);border-radius:10px;padding:12px;margin-bottom:10px}
+</style></head><body>
+<header><h1>🇲🇩 קישינב 2027 - טיול הורים</h1><div class="sub">רביעי 6.1.2027 – רביעי 13.1.2027 | 4 מטיילים | יקבים, פארקים וספא בקצב נוח</div></header>
+<div class="infobar"><div class="pill">🏨 <b>Bristol Central Park</b> | Pușkin 32 | <a href="tel:+37322902222" dir="ltr">+373 22 902 222</a></div><div class="pill">✈️ <b>אל על</b> | הלוך 6.1 15:55–19:00 | חזור 13.1 20:05–22:55 (להשוות לכרטיס)</div><div class="pill">🚐 בלי רכב שכור: ואן עם נהג</div><div class="pill warn">🛴 לאשר את הקלנועית מול אל על לפחות 48 שעות לפני</div></div>
+<nav><button type="button" class="main-tab-btn active" data-main="itinerary">🗓️ טיול</button><button type="button" class="main-tab-btn" data-main="food">🍽️ אוכל</button><button type="button" class="main-tab-btn" data-main="attr">🎯 אטרקציות</button><button type="button" class="main-tab-btn" data-main="shop">🛒 קניות</button><button type="button" class="main-tab-btn" data-main="rain">🌧️ גשם</button></nav>
+<main><div class="main-panel active" id="panel-itinerary"><div id="dayTabs"><a class="tab-btn" href="#d1">רביעי 6.1</a><a class="tab-btn" href="#d2">חמישי 7.1</a><a class="tab-btn" href="#d3">שישי 8.1</a><a class="tab-btn" href="#d4">שבת 9.1</a><a class="tab-btn" href="#d5">ראשון 10.1</a><a class="tab-btn" href="#d6">שני 11.1</a><a class="tab-btn" href="#d7">שלישי 12.1</a><a class="tab-btn" href="#d8">רביעי 13.1</a></div><div class="warn-box"><b>הקצב:</b> פעילות מרכזית אחת ביום, מנוחה אחר הצהריים, וערבים קרובים למלון. ב-7–8.1 חג רשמי, ולכן אין בהם יקב או מוזיאון.</div><section class="day-card day-panel" id="d1"><div class="day-head"><div class="num">יום 1</div><h2>נחיתה וערב רגוע</h2><div class="date">רביעי, 6.1.2027</div></div><div class="activity"><span class="time">12:50</span> <span class="name">הגעה לנתב"ג</span> 
+<div class="note">להגיע כ-3 שעות לפני הטיסה. בדלפק: למסור את הקלנועית או לבקש להגיע איתה עד שער העלייה, ולהציג את אישור הסוללה.</div><div class="acc">♿ סיוע מהדלפק למטוס ובנחיתה מזמינים מראש מאל על. ראו "לסגור לפני הטיסה" למטה.</div></div><div class="activity"><span class="time">15:55</span> <span class="name">טיסת אל על לקישינב</span> 
+<div class="note">נחיתה 19:00. השעה לפי לוח הטיסות שנבדק ב-26.12.2026, להשוות לכרטיס.</div></div><div class="activity"><span class="time">20:00</span> <span class="name">נסיעה מהשדה למלון</span> 
+<div class="note">לסגור מראש ואן עם מקום ל-4 נוסעים, מזוודות וקלנועית. המלון מציע הסעה בתשלום.</div><div class="acc">♿ לא לסמוך על מונית רגילה מהרחוב: קלנועית שלא מתקפלת לא תיכנס.</div><span class="travel-time">🚗 שדה התעופה ← מלון בריסטול: כ-25 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Bristol%20Central%20Park%20Hotel%2C%20Strada%20Puskin%2032%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bristol%20Central%20Park%20Hotel%2C%20Strada%20Puskin%2032%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">20:30</span> <span class="name">צ'ק-אין וארוחה קלה</span> 
+<div class="note">לאכול במלון (Luds Pub, קומה 5) או ב-La Plăcinte הקרובה, שבימים רגילים פתוחה עד 22:00. זה ערב חג המולד, ולכן לשאול את המלון מראש אם המסעדה שלו מגישה ב-6–8.1. זו ברירת המחדל לכל ימי החג.</div><span class="travel-time">🛴 מלון ← La Plăcinte: כ-250 מ' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div></section><section class="day-card day-panel" id="d2"><div class="day-head"><div class="num">יום 2</div><h2>חג המולד האורתודוקסי במרכז</h2><div class="date">חמישי, 7.1.2027</div></div><div class="activity"><span class="time">11:00</span> <span class="name">פארק הקתדרלה ושוק חג המולד</span> 
+<div class="note">כשעה עד שעה וחצי, עם הפסקת קפה חם באמצע. קר? חוזרים מוקדם. הקתדרלה, שער הניצחון והשוק בכיכר המרכזית, הכול קרוב למלון. באמצע השבוע השוק נפתח ב-11:00 לפי רוב הפרסומים. מועד הסגירה סותר: 8.1 או 17.1, לכן הוא ביום הראשון. הכניסה לשוק חופשית.</div><div class="acc">♿ הליכה קצרה במרכז העיר. אם יש שלג או קרח, לוותר על הקלנועית ולקחת מונית.</div><span class="travel-time">🛴 מלון ← כיכר השוק: כ-400 מ' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Piata%20Marii%20Adunari%20Nationale%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Piata%20Marii%20Adunari%20Nationale%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">13:00</span> <span class="name">צהריים ב-La Plăcinte</span> 
+<div class="note">אוכל מולדובי ביתי: זאמה (מרק עוף), פלצ'ינטות, ממליגה. 4.5 בגוגל, 6,074 ביקורות. להתקשר לוודא שפתוח בחג: <a href="tel:+37322211211" dir="ltr">+373 22 211 211</a></div><span class="travel-time">🛴 כיכר השוק ← המסעדה: כ-400 מ' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">14:30</span> <span class="name">מנוחה במלון</span> 
+<div class="note">זמן שקט בחדר וטעינת הקלנועית.</div><span class="travel-time">🛴 La Plăcinte ← מלון: כ-250 מ' <span class="est-tag">הערכה - לא מאומת</span></span></div><div class="activity"><span class="time">18:30</span> <span class="name">ארוחת חג ב-Vatra Neamului</span> 
+<div class="note">מסעדה מולדובית מסורתית, 4.4 בגוגל, 789 ביקורות. לפי מבקרים המוזיקה החיה מתחילה ב-20:00. להזמין מראש: <a href="tel:+37378888147" dir="ltr">+373 788 88 147</a></div><div class="acc">♿ לשאול בהזמנה על מדרגות בכניסה ולבקש שולחן בקומת הכניסה.</div><span class="travel-time">🚕 מלון ← המסעדה: כ-5 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Vatra%20Neamului%2C%20Strada%20Puskin%2020B%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Vatra%20Neamului%2C%20Strada%20Puskin%2020B%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div></section><section class="day-card day-panel" id="d3"><div class="day-head"><div class="num">יום 3</div><h2>יום ספא</h2><div class="date">שישי, 8.1.2027</div></div><div class="activity"><span class="time">10:30</span> <span class="name">במקום Nobil: Spa Termal, עם בריכה וסאונות</span> <span class="act-optional">אופציה</span>
+<div class="note">4.6 בגוגל, 1,397 ביקורות. 3 שעות באזור המים: 35€ לאדם בשני–שישי, 40€ בסופ"ש (אתר רשמי; ייתכן שבחג יגבו מחיר סופ"ש). <a href="tel:+37322632929" dir="ltr">+373 22 632 929</a></div><div class="acc">♿ רצפה רטובה ומדרגות לבריכה הן סיכון. לשאול על מעקות לפני שמזמינים.</div><span class="travel-time">🚗 מלון ← Termal: כ-15 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Wellness%20Spa%20Termal%2C%20Bulevardul%20Dacia%2031%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Wellness%20Spa%20Termal%2C%20Bulevardul%20Dacia%2031%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">10:30</span> <span class="name">במקום Nobil: Woloshin banya, בית מרחץ ביער</span> <span class="act-optional">אופציה</span>
+<div class="note">חוויה מיוחדת, 4.9 בגוגל, 959 ביקורות. המתחם הפרטי Forest מתאים לעד 4 אנשים, כ-4 שעות, מ-1,500 MDL לאדם (אתר רשמי). אוכלים צהריים שם וחוזרים למלון אחר כך, בלי Berd's. פירוט בלשונית אטרקציות.</div><div class="acc">♿ לא פורסם מידע על נגישות. לא מזמינים לפני שהם עונים על מדרגות, שביל ושירותים.</div><span class="travel-time">🚗 מלון ← Woloshin banya: כ-25 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Woloshin%20banya%2C%20Stradela%201%20Codrilor%2044%2C%20Durlesti%2C%20Moldova&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Woloshin%20banya%2C%20Stradela%201%20Codrilor%2044%2C%20Durlesti%2C%20Moldova" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">12:00</span> <span class="name">עיסוי ב-Nobil Spa</span> 
+<div class="note">ספא נקי ומושקע, 4.6 בגוגל, 172 ביקורות. בשישי 10:00–21:00. זה יום חג, לכן חובה להזמין ולוודא שפתוח: <a href="tel:+37368400440" dir="ltr">+373 684 00 440</a> מחיר: <span class="est-tag">לא נמצא מחירון רשמי - לשאול בהזמנה</span></div><div class="acc">♿ לשאול על מדרגות, מעלית ושירותים נגישים.</div><span class="travel-time">🛴 מלון ← Nobil: כ-300 מ' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Nobil%20Spa%2C%20Strada%20Mihai%20Eminescu%2049/1%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Nobil%20Spa%2C%20Strada%20Mihai%20Eminescu%2049/1%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">14:00</span> <span class="name">צהריים ב-Berd's Arome Locale</span> 
+<div class="note">מטבח מקומי מודרני, 4.6 בגוגל, 341 ביקורות. בימים רגילים 7:00–23:00. <a href="tel:+37362122221" dir="ltr">+373 621 22 221</a></div><span class="travel-time">🚗 Nobil ← Berd's, וגם Termal ← Berd's: כ-10–15 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Berds%20Arome%20Locale%2C%20Bulevardul%20Dimitrie%20Cantemir%2012%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Berds%20Arome%20Locale%2C%20Bulevardul%20Dimitrie%20Cantemir%2012%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">15:30</span> <span class="name">מנוחה במלון</span> 
+<div class="note">זמן שקט בחדר וטעינת הקלנועית.</div><span class="travel-time">🚗 Berd's ← מלון: כ-10 דק' <span class="est-tag">הערכה - לא מאומת</span></span></div><div class="activity"><span class="time">18:30</span> <span class="name">ערב קל במלון או ב-La Plăcinte</span> 
+<div class="note">בלי תוכנית, לפי מצב הרוח.</div><span class="travel-time">🛴 מלון ← La Plăcinte: כ-250 מ' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div></section><section class="day-card day-panel" id="d4"><div class="day-head"><div class="num">יום 4</div><h2>מוזיאון ופארק האגם</h2><div class="date">שבת, 9.1.2027</div></div><div class="activity"><span class="time">11:00</span> <span class="name">המוזיאון לאתנוגרפיה ולטבע</span> 
+<div class="note">בניין יפהפה בסגנון מורי, עם שלד ענק ותלבושות מסורתיות. 4.7 בגוגל, 3,308 ביקורות. שבת 10:00–17:00, סגור בשני. להגיע עד 16:00 <span class="est-tag">שעת כניסה אחרונה לא פורסמה</span> כניסה כ-2.5€ <span class="est-tag">לפי מבקר, לא מחירון רשמי</span> <a href="tel:+37322240056" dir="ltr">+373 22 240 056</a></div><div class="acc">♿ לא נמצא מידע על מעלית. להתקשר לפני, ואם אין, לעבור למוזיאון לאמנות.</div><span class="travel-time">🚗 מלון ← המוזיאון: כ-10 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=National%20Museum%20of%20Ethnography%20and%20Natural%20History%2C%20Strada%20Mihail%20Kogalniceanu%2082%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=National%20Museum%20of%20Ethnography%20and%20Natural%20History%2C%20Strada%20Mihail%20Kogalniceanu%2082%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">13:15</span> <span class="name">פארק Valea Morilor</span> 
+<div class="note">הפארק היפה בעיר, סביב אגם. 4.8 בגוגל, 16,871 ביקורות. פתוח תמיד, חינם. סיבוב קצר של 30–45 דקות.</div><div class="acc">♿ לבקש מהנהג לרדת ליד האגם, לא בראש גרם המדרגות המפורסם. בקרח מוותרים.</div><span class="travel-time">🚗 המוזיאון ← כניסה תחתונה ליד האגם: כ-5 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Valea%20Morilor%20Park%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Valea%20Morilor%20Park%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">14:30</span> <span class="name">צהריים ב-Pegas</span> 
+<div class="note">מסעדה אירופית מוקפדת, 4.6 בגוגל, 5,468 ביקורות. 8:00–24:00. <a href="tel:+37378800600" dir="ltr">+373 788 00 600</a></div><span class="travel-time">🚗 הפארק ← Pegas: כ-10 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Pegas%20Terrace%2C%20Strada%20Albisoara%2020/1%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Pegas%20Terrace%2C%20Strada%20Albisoara%2020/1%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">16:15</span> <span class="name">מנוחה במלון</span> 
+<div class="note">זמן שקט בחדר וטעינת הקלנועית.</div><span class="travel-time">🚗 Pegas ← מלון: כ-10 דק' <span class="est-tag">הערכה - לא מאומת</span></span></div><div class="activity"><span class="time">19:00</span> <span class="name">ארוחה קלה במלון</span> 
+<div class="note">הצהריים היו מאוחרים, אז ערב קצר.</div></div></section><section class="day-card day-panel" id="d5"><div class="day-head"><div class="num">יום 5</div><h2>יקב הטירה: Castel Mimi</h2><div class="date">ראשון, 10.1.2027</div></div><div class="activity"><span class="time">11:00</span> <span class="name">יציאה ליקב</span> 
+<div class="note">לסגור ואן עם נהג שממתין וחוזר.</div><span class="travel-time">🚗 מלון ← Castel Mimi: כ-45 דק', כ-40 ק"מ</span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Castel%20Mimi%2C%20Strada%20Dacia%201%2C%20Bulboaca%2C%20Moldova&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Castel%20Mimi%2C%20Strada%20Dacia%201%2C%20Bulboaca%2C%20Moldova" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">12:00</span> <span class="name">סיור וארוחת צהריים מסורתית (Authentic Lunch)</span> 
+<div class="note">סיור בטירה, טעימות יין וארוחה: זאמה, סרמלה, תבשיל חזיר עם ממליגה ועוגה. כשעתיים. 1,200 MDL לאדם בסופ"ש, 1,100 באמצע השבוע (אתר רשמי, לאשר בהזמנה). 4.6 בגוגל, 5,227 ביקורות. הזמנה חובה: <a href="tel:+37326501893" dir="ltr">+373 265 0 1893</a> או <a href="mailto:rezervari@castelmimi.md">rezervari@castelmimi.md</a>. <a href="https://castelmimi.md/en/wine-tours/authentic-tour/" target="_blank" rel="noopener">דף הסיור</a></div><div class="acc">♿ המקורות סותרים לגבי נגישות. לשאול כמה מדרגות יש למרתף ולבקש מסלול בלי מדרגות.</div></div><div class="activity"><span class="time">14:15</span> <span class="name">ספא היין של הטירה</span> <span class="act-optional">אופציה</span>
+<div class="note">מתאים רק אם כל הארבעה נשארים, או שמזמינים נסיעה שנייה. בריכה מקורה, סאונה וחמאם. 3 שעות לאורח חיצוני: 60€. ראשון 9:00–21:00 (אתר רשמי). <a href="tel:+37368011893" dir="ltr">+373 68 01 1893</a>. לא נכנסים לספא אחרי שתיית אלכוהול, לכן מתאים רק למי שוויתר על הטעימות. החזרה למלון תהיה בסביבות 18:15, וארוחת הערב ב-19:30.</div></div><div class="activity"><span class="time">14:30</span> <span class="name">חזרה למלון ומנוחה</span> 
+<div class="note">טעינת הקלנועית.</div><span class="travel-time">🚗 Castel Mimi ← מלון: כ-45 דק'</span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Bristol%20Central%20Park%20Hotel%2C%20Strada%20Puskin%2032%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bristol%20Central%20Park%20Hotel%2C%20Strada%20Puskin%2032%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">19:00</span> <span class="name">ארוחה קלה ליד המלון</span> 
+<div class="note">La Plăcinte או מסעדת המלון.</div><span class="travel-time">🛴 מלון ← La Plăcinte: כ-250 מ' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div></section><section class="day-card day-panel" id="d6"><div class="day-head"><div class="num">יום 6</div><h2>יום רגוע: פארק וקניון</h2><div class="date">שני, 11.1.2027</div></div><div class="activity"><span class="time">11:00</span> <span class="name">פארק Dendrarium</span> 
+<div class="note">גן בוטני גדול ומטופח. 4.8 בגוגל, 11,783 ביקורות. 8:00–21:00. הכניסה בתשלום <span class="est-tag">מחיר לא אומת</span> <a href="tel:+37322719029" dir="ltr">+373 22 719 029</a> בחורף אין פריחה, אבל השקט והאגם נשארים.</div><div class="acc">♿ השטח משופע במקומות. להישאר בשבילים הראשיים.</div><span class="travel-time">🚗 מלון ← Dendrarium: כ-10 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Dendrarium%20Park%2C%20Strada%20Ion%20Creanga%2020/1%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Dendrarium%20Park%2C%20Strada%20Ion%20Creanga%2020/1%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">12:30</span> <span class="name">קניון MallDova וצהריים</span> 
+<div class="note">קניות, בתי קפה ואזור אוכל, הכול מקורה ומחומם. 10:00–22:00. 4.6 בגוגל, 18,796 ביקורות.</div><div class="acc">♿ מקום נוח לקלנועית גם ביום קר.</div><span class="travel-time">🚗 Dendrarium ← MallDova: כ-15 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Shopping%20MallDova%2C%20Strada%20Arborilor%2021%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shopping%20MallDova%2C%20Strada%20Arborilor%2021%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">15:30</span> <span class="name">מנוחה במלון</span> 
+<div class="note">זמן שקט בחדר וטעינת הקלנועית.</div><span class="travel-time">🚗 MallDova ← מלון: כ-10 דק' <span class="est-tag">הערכה - לא מאומת</span></span></div><div class="activity"><span class="time">18:30</span> <span class="name">ערב ב-Fuior</span> 
+<div class="note">המסעדה הטובה ברשימה: מטבח מולדובי משודרג, 4.8 בגוגל, 1,745 ביקורות. 11:00–23:00. להזמין מראש: <a href="tel:+37368944944" dir="ltr">+373 689 44 944</a></div><div class="acc">♿ לשאול על מדרגות בכניסה.</div><span class="travel-time">🛴 מלון ← Fuior: כ-100 מ' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Fuior%2C%20Strada%20Puskin%2030%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Fuior%2C%20Strada%20Puskin%2030%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div></section><section class="day-card day-panel" id="d7"><div class="day-head"><div class="num">יום 7</div><h2>העיר התת-קרקעית: Cricova</h2><div class="date">שלישי, 12.1.2027</div></div><div class="activity"><span class="time">10:15</span> <span class="name">יציאה ליקב</span> 
+<div class="note">ואן עם נהג שממתין. איחור מבטל את ההזמנה, לכן יוצאים עם מרווח.</div><span class="travel-time">🚗 מלון ← Cricova: כ-30 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Cricova%20Winery%2C%20Strada%20Chisinaului%20124%2C%20Cricova%2C%20Moldova&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Cricova%20Winery%2C%20Strada%20Chisinaului%20124%2C%20Cricova%2C%20Moldova" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">11:30</span> <span class="name">סיור Business ב-Cricova</span> 
+<div class="note">נסיעה ברכבת חשמלית במנהרות היין וטעימת 4 יינות. 1:30 שעה, 700 MDL לאדם באמצע השבוע לפני 16:00 (אתר רשמי, נבדק 26.12.2026). סיורים בשני–שישי 10:00–20:00. אפשר גם סיור בלי הטעימות: 400 MDL, 1:10 שעה. 4.7 בגוגל, 5,910 ביקורות. הזמנה חובה: <a href="tel:+37379202999" dir="ltr">+373 79 202 999</a> או <a href="mailto:cricova.vin@gmail.com">cricova.vin@gmail.com</a>. <a href="https://cricova.md/en/excursii/" target="_blank" rel="noopener">מחירון רשמי</a></div><div class="acc">♿ רוב הדרך ברכבת. חלק מהאתרים כותבים שהמקום נגיש, אבל האתר הרשמי לא מתייחס. לשאול: מדרגה לרכבת, מדרגות באולם הטעימות, איפה הקלנועית נשארת. קר במרתפים, להביא מעיל. אם התשובות לא מתאימות, עוברים ל-Mileștii Mici (ראו לשונית אטרקציות).</div></div><div class="activity"><span class="time">14:00</span> <span class="name">צהריים ב-La Plăcinte</span> 
+<div class="note">חוזרים לעיר לאכול.</div><span class="travel-time">🚗 Cricova ← המסעדה: כ-30 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">15:30</span> <span class="name">מנוחה במלון</span> 
+<div class="note">זמן שקט בחדר וטעינת הקלנועית.</div><span class="travel-time">🛴 La Plăcinte ← מלון: כ-250 מ' <span class="est-tag">הערכה - לא מאומת</span></span></div><div class="activity"><span class="time">18:30</span> <span class="name">ארוחת פרידה ב-Vatra Neamului</span> 
+<div class="note">עם מוזיקה חיה, או Fuior אם התאהבתם. בשלישי עד 23:00. <a href="tel:+37378888147" dir="ltr">+373 788 88 147</a></div><span class="travel-time">🚕 מלון ← המסעדה: כ-5 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Vatra%20Neamului%2C%20Strada%20Puskin%2020B%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Vatra%20Neamului%2C%20Strada%20Puskin%2020B%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div></section><section class="day-card day-panel" id="d8"><div class="day-head"><div class="num">יום 8</div><h2>אמנות, קפה והביתה</h2><div class="date">רביעי, 13.1.2027</div></div><div class="activity"><span class="time">10:30</span> <span class="name">צ'ק-אאוט ושמירת מזוודות</span> 
+<div class="note">מפנים את החדרים בנחת (השעה האחרונה 12:00) ומשאירים מזוודות בקבלה. מומלץ לסגור מראש חדר אחד עד 16:30 בתוספת תשלום, למנוחה ולטעינת הקלנועית.</div></div><div class="activity"><span class="time">11:00</span> <span class="name">המוזיאון לאמנות</span> <span class="act-optional">אופציה</span>
+<div class="note">4.7 בגוגל, 1,461 ביקורות. רביעי 10:00–18:00. <span class="est-tag">כניסה אחרונה ומחיר לא אומתו</span> <a href="tel:+37322241312" dir="ltr">+373 22 241 312</a> אם כבר הייתם בו בשבת, ללכת למוזיאון ההיסטוריה הסמוך (10:00–17:00).</div><div class="acc">♿ לשאול מראש על כניסה בלי מדרגות ומעלית.</div><span class="travel-time">🚗 מלון ← המוזיאון: כ-5 דק' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=National%20Museum%20of%20Fine%20Arts%2C%20Strada%2031%20August%201989%20115%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=National%20Museum%20of%20Fine%20Arts%2C%20Strada%2031%20August%201989%20115%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">13:00</span> <span class="name">צהריים ליד המלון</span> 
+<div class="note">La Plăcinte או Fuior, ואז מנוחה בחדר או בלובי.</div><span class="travel-time">🚗 המוזיאון ← המסעדה: כ-5 דק' <span class="est-tag">הערכה - לא מאומת</span> | 🛴 מלון ← La Plăcinte: כ-250 מ' <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">16:30</span> <span class="name">נסיעה לשדה התעופה</span> 
+<div class="note">הוואן מוזמן מראש. להגיע כ-3 שעות לפני הטיסה בגלל הקלנועית והסיוע.</div><span class="travel-time">🚗 מלון ← שדה התעופה: כ-25 דק', בשעת עומס יותר <span class="est-tag">הערכה - לא מאומת</span></span><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Chisinau%20International%20Airport&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Chisinau%20International%20Airport" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="activity"><span class="time">20:05</span> <span class="name">טיסת אל על לתל אביב</span> 
+<div class="note">נחיתה 22:55. השעה לפי לוח הטיסות, להשוות לכרטיס.</div></div></section><footer class="notes" id="notes"><h3>📋 הערות חשובות</h3>
+<h4>לסגור לפני הטיסה, לפי דחיפות</h4><ol>
+<li><b>קלנועית באל על:</b> להודיע לפחות 48 שעות לפני הטיסה, כלומר עד 4.1 ב-15:55, ועדיף עכשיו. למלא את <a href="https://www.elal.com/media/hphnmbml/powered-mobility-form-he.pdf" target="_blank" rel="noopener">טופס אמצעי הניידות</a> ולשלוח ל-<a href="mailto:flightaid@elal.co.il">flightaid@elal.co.il</a>. צריך דגם, סוג סוללה והספק בוואט-שעה. לבקש אישור בכתב <b>לשני הכיוונים</b>, וגם סיוע בשדה.</li>
+<li><b>המלון:</b> בבוקינג אין לבריסטול רשימת אבזור נגיש, בניגוד לשכנים שלו. לשלוח את ההודעה למטה, או להתקשר: <a href="tel:+37322902222" dir="ltr">+373 22 902 222</a>.</li>
+<li><b>ואן עם נהג:</b> דרך המלון, לכל הנסיעות: 6.1 מהשדה, 7.1 ערב, 8.1 צהריים, 9.1 חצי יום, 10.1 ו-12.1 ליקבים (הנהג ממתין), 11.1 חצי יום, 12.1 ערב, 13.1 מוזיאון ושדה תעופה. למסור מידות ומשקל של הקלנועית ולבקש הצעת מחיר כוללת. עדיין לא נמצא מחיר מאומת.</li>
+<li><b>יקבים:</b> להזמין את שניהם ולשאול על מדרגות.</li>
+<li><b>ספא ומסעדות החג</b> (6–8.1): לוודא שפתוח.</li></ol>
+<h4>הודעה מוכנה למלון</h4><pre class="msg" dir="ltr" id="msg">Hello, we have a reservation, 6-13 January 2027, for four guests aged 74.
+Name / booking number: [FILL IN]
+ One guest uses a mobility scooter. Please confirm:
+1. Is there a step-free entrance or a ramp?
+2. Lift door width, and does the lift reach all floors we need?
+3. A quiet room with a walk-in shower (no bathtub) and grab bars, on a low floor.
+4. Can the scooter be charged in the room?
+5. A minivan from the airport on 6 January (landing 19:00, 4 people, luggage and scooter), and its price. Also a van to the airport on 13 January at 16:30, and a driver with a van for trips during the stay.
+6. Is your restaurant open for lunch and dinner on 6, 7 and 8 January?
+7. Can we keep one room until 16:30 on 13 January, and at what price?
+Thank you.</pre><button class="map-btn" id="copyBtn" type="button">📋 העתקת ההודעה</button>
+<h4>טוב לדעת</h4><ul>
+<li>קלנועית בקור: הטווח של הסוללה מתקצר. לטעון כל לילה ולהביא מתאם לשקע אירופי. המתח במולדובה 230V, כמו בישראל.</li>
+<li>המדרכות בעיר לא תמיד ישרות ואין שיפוע בכל מעבר. במרחק של יותר מ-400 מטר, לקחת ואן.</li>
+<li>דרכון בתוקף, ביטוח נסיעות שמכסה מצב רפואי קיים וגם את הקלנועית, ותרופות בתיק היד עם מרשם באנגלית.</li>
+<li>טעימות יין עם תרופות קבועות: לשאול את הרופא לפני.</li>
+<li>חירום במולדובה: <a href="tel:112" dir="ltr">112</a>.</li>
+<li>ארוחת בוקר במלון: לפי אתרי ההזמנות 7:30–10:00, לוודא בקבלה.</li>
+<li>זמני הנסיעה המסומנים "הערכה" חושבו לפי מרחק, לא נמדדו בוויז.</li></ul></footer></div>
+<div class="main-panel" id="panel-food"><div class="warn-box">דירוגים ושעות מגוגל, נבדקו ב-26.12.2026. ב-6–8.1 יש חג, ולכן מתקשרים לפני שיוצאים. בכל הזמנה לשאול: "יש מדרגות בכניסה? יש שירותים באותה קומה?"</div><div class="card"><h3>Fuior ⭐ 4.8 (1,745)</h3><div class="addr">Pușkin 30, כ-100 מ' מהמלון | <a href="tel:+37368944944" dir="ltr">+373 689 44 944</a></div><div class="desc">מולדובי משודרג ויינות מקומיים. 11:00–23:00. להזמין לשני בערב.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Fuior%2C%20Strada%20Puskin%2030%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Fuior%2C%20Strada%20Puskin%2030%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>La Plăcinte ⭐ 4.5 (6,074)</h3><div class="addr">Pușkin 33, כ-250 מ' מהמלון | <a href="tel:+37322211211" dir="ltr">+373 22 211 211</a></div><div class="desc">רשת מקומית שגם המקומיים אוכלים בה. ביתי, זול וקרוב. 10:00–22:00.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Vatra Neamului ⭐ 4.4 (789)</h3><div class="addr">Pușkin 20B | <a href="tel:+37378888147" dir="ltr">+373 788 88 147</a></div><div class="desc">מסורתי עם מוזיקה חיה. א–ד 11:00–23:00, ה–ש עד חצות.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Vatra%20Neamului%2C%20Strada%20Puskin%2020B%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Vatra%20Neamului%2C%20Strada%20Puskin%2020B%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Berd's Arome Locale ⭐ 4.6 (341)</h3><div class="addr">Bd. Dimitrie Cantemir 12 | <a href="tel:+37362122221" dir="ltr">+373 621 22 221</a></div><div class="desc">מקומי מודרני, שקט. 7:00–23:00.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Berds%20Arome%20Locale%2C%20Bulevardul%20Dimitrie%20Cantemir%2012%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Berds%20Arome%20Locale%2C%20Bulevardul%20Dimitrie%20Cantemir%2012%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Pegas ⭐ 4.6 (5,468)</h3><div class="addr">Albișoara 20/1 | <a href="tel:+37378800600" dir="ltr">+373 788 00 600</a></div><div class="desc">אירופי מוקפד: ראביולי, פילה, קינוחים. כמה ביקורות על שירות איטי. 8:00–24:00.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Pegas%20Terrace%2C%20Strada%20Albisoara%2020/1%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Pegas%20Terrace%2C%20Strada%20Albisoara%2020/1%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Castel Mimi, ארוחה ביקב</h3><div class="addr">Bulboaca | <a href="tel:+37326501893" dir="ltr">+373 265 0 1893</a></div><div class="desc">כלול בסיור Authentic Lunch ביום ראשון.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Castel%20Mimi%2C%20Strada%20Dacia%201%2C%20Bulboaca%2C%20Moldova&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Castel%20Mimi%2C%20Strada%20Dacia%201%2C%20Bulboaca%2C%20Moldova" target="_blank" rel="noopener">🗺️ מפות</a></div></div></div><div class="main-panel" id="panel-attr"><h2 class="sec">🍷 יקבים</h2><div class="card"><h3>Castel Mimi ⭐ 4.6 (5,227)</h3><div class="addr">Bulboaca, כ-40 ק"מ | <a href="tel:+37326501893" dir="ltr">+373 265 0 1893</a></div><div class="desc">טירה וגנים, ארוחה מסורתית. סיור Authentic Lunch: 1,100 MDL באמצע השבוע, 1,200 בסופ"ש. יש מקורות שכותבים שסגור בשני ושלישי, לכן קבענו לראשון. שעות: 10:00–22:00 בגוגל, מקור אחר כותב שבסופ"ש הסיורים עד 16:00.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Castel%20Mimi%2C%20Strada%20Dacia%201%2C%20Bulboaca%2C%20Moldova&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Castel%20Mimi%2C%20Strada%20Dacia%201%2C%20Bulboaca%2C%20Moldova" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Cricova ⭐ 4.7 (5,910)</h3><div class="addr">Chișinăului 124 | <a href="tel:+37379202999" dir="ltr">+373 79 202 999</a></div><div class="desc">מנהרות יין ורכבת חשמלית. סיור 1:10 שעה: 400 MDL. Business עם 4 יינות: 700. Expert עם 7 יינות, שעתיים: 950. תוספת 100 MDL לאדם בסופ"ש, בחג ומ-16:00.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Cricova%20Winery%2C%20Strada%20Chisinaului%20124%2C%20Cricova%2C%20Moldova&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Cricova%20Winery%2C%20Strada%20Chisinaului%20124%2C%20Cricova%2C%20Moldova" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Mileștii Mici <span class="act-optional">אופציה</span></h3><div class="addr">כ-30 דק' מהעיר | <a href="tel:+37367121121" dir="ltr">+373 67 121 121</a></div><div class="desc">יקב תת-קרקעי נוסף, רק אם Cricova לא מתאים לקלנועית: כאן אפשר להיכנס למנהרות עם הרכב. שעות ביקור: ב–ה 10:00–18:00, ו–א 10:00–19:00 <span class="est-tag">לוודא מול היקב</span>. סיור מ-350 MDL, עם 3 יינות וכיבוד מ-800 MDL (אתר רשמי). מקורות סותרים על נגישות. <a href="https://milestii-mici.md/" target="_blank" rel="noopener">אתר רשמי</a></div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Milestii%20Mici%20Winery%2C%20Moldova&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Milestii%20Mici%20Winery%2C%20Moldova" target="_blank" rel="noopener">🗺️ מפות</a></div></div><h2 class="sec">🌳 פארקים</h2><div class="card"><h3>Valea Morilor ⭐ 4.8 (16,871)</h3><div class="addr">סביב אגם, חינם, פתוח תמיד</div><div class="desc">להיכנס מלמטה, ליד האגם.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Valea%20Morilor%20Park%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Valea%20Morilor%20Park%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Dendrarium ⭐ 4.8 (11,783)</h3><div class="addr">Ion Creangă 20/1 | <a href="tel:+37322719029" dir="ltr">+373 22 719 029</a></div><div class="desc">גן בוטני, 8:00–21:00, כניסה בתשלום.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Dendrarium%20Park%2C%20Strada%20Ion%20Creanga%2020/1%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Dendrarium%20Park%2C%20Strada%20Ion%20Creanga%2020/1%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Valea Trandafirilor (עמק הוורדים) ⭐ 4.7 (19,578) <span class="act-optional">אופציה</span></h3><div class="addr">חינם, פתוח תמיד</div><div class="desc">פארק עם אגם ובתי קפה. חלופה ל-Dendrarium.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Valea%20Trandafirilor%20Park%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Valea%20Trandafirilor%20Park%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><h2 class="sec">💆 ספא</h2><div class="warn-box">בגיל 74, לפני סאונה, חמאם או ג'קוזי כדאי לשאול את הרופא, במיוחד עם לחץ דם, בעיית לב או תרופות קבועות. עיסוי רגיל הוא הבחירה הפשוטה יותר.</div><div class="card"><h3>Nobil Spa ⭐ 4.6 (172)</h3><div class="addr">Eminescu 49/1, כ-300 מ' מהמלון | <a href="tel:+37368400440" dir="ltr">+373 684 00 440</a></div><div class="desc">עיסויים וטיפולים. ב' 10:00–20:00, שאר הימים עד 21:00.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Nobil%20Spa%2C%20Strada%20Mihai%20Eminescu%2049/1%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Nobil%20Spa%2C%20Strada%20Mihai%20Eminescu%2049/1%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Woloshin banya, מרחץ ביער ⭐ 4.9 (959) <span class="act-optional">אופציה</span></h3><div class="addr">Stradela 1 Codrilor 44, Durlești | <a href="tel:+37369111314" dir="ltr">+373 691 11 314</a></div><div class="desc">סאונות עצים, גיגיות חמות, בריכה טבעית וטיפול זרדים, עם מטבח במקום. כל יום מ-10:00, שעת סגירה 22:00 או 23:00 לפי דפים שונים באתר.<br><b>Forest פרטי:</b> עד 4 אנשים, מ-1,500 MDL לאדם.<br><b>Dragon ציבורי:</b> מ-700 MDL לאדם, 3 חדרי אדים וטיפול כלול.<br>חלוק, מגבת ונעלי בית כלולים. מקדמה 50%, ביטול חינם עד 72 שעות לפני (לשישי 8.1: עד 5.1).<br><b>כדאי לדעת:</b> החום חזק והמעבר לקור חד. בגיל הזה צריך אישור רופא, ולבקש טיפול עדין וקצר. <a href="https://banya.md/en" target="_blank" rel="noopener">אתר רשמי</a></div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Woloshin%20banya%2C%20Stradela%201%20Codrilor%2044%2C%20Durlesti%2C%20Moldova&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Woloshin%20banya%2C%20Stradela%201%20Codrilor%2044%2C%20Durlesti%2C%20Moldova" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Radisson Blu Leogrand</h3><div class="addr">Varlaam 77, כ-100 מ' מהמלון</div><div class="desc">ספא עם סאונה, חמאם וג'קוזי, בניין שמוגדר בבוקינג כנגיש לכיסא גלגלים. לשאול אם מקבלים אורחים מבחוץ.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Radisson%20Blu%20Leogrand%20Hotel%2C%20Strada%20Mitropolit%20Varlaam%2077%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Radisson%20Blu%20Leogrand%20Hotel%2C%20Strada%20Mitropolit%20Varlaam%2077%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Spa Termal ⭐ 4.6 (1,397)</h3><div class="addr">Bd. Dacia 31 | <a href="tel:+37322632929" dir="ltr">+373 22 632 929</a></div><div class="desc">בריכה, 4 סאונות, ג'קוזי. 35€ / 40€ בסופ"ש ל-3 שעות. ב' 9:00–20:00, שאר הימים עד 22:30. <a href="https://termal.md/ro/aqua-zona/" target="_blank" rel="noopener">אתר רשמי</a></div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Wellness%20Spa%20Termal%2C%20Bulevardul%20Dacia%2031%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Wellness%20Spa%20Termal%2C%20Bulevardul%20Dacia%2031%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><h2 class="sec">🏛️ מוזיאונים ועוד</h2><div class="card"><h3>אתנוגרפיה וטבע ⭐ 4.7 (3,308)</h3><div class="addr">Kogălniceanu 82 | <a href="tel:+37322240056" dir="ltr">+373 22 240 056</a></div><div class="desc">ג–א 10:00–17:00, סגור בשני.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=National%20Museum%20of%20Ethnography%20and%20Natural%20History%2C%20Strada%20Mihail%20Kogalniceanu%2082%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=National%20Museum%20of%20Ethnography%20and%20Natural%20History%2C%20Strada%20Mihail%20Kogalniceanu%2082%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>אמנות ⭐ 4.7 (1,461)</h3><div class="addr">31 August 1989 115 | <a href="tel:+37322241312" dir="ltr">+373 22 241 312</a></div><div class="desc">ג–א 10:00–18:00, סגור בשני.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=National%20Museum%20of%20Fine%20Arts%2C%20Strada%2031%20August%201989%20115%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=National%20Museum%20of%20Fine%20Arts%2C%20Strada%2031%20August%201989%20115%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>היסטוריה לאומית ⭐ 4.6 (3,267) <span class="act-optional">אופציה</span></h3><div class="addr">31 August 1989 121A | <a href="tel:+37322244325" dir="ltr">+373 22 244 325</a></div><div class="desc">ג–א 10:00–17:00, סגור בשני. אוצר הזהב נמצא במרתף, לשאול על מעלית.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=National%20History%20Museum%20of%20Moldova%2C%20Strada%2031%20August%201989%20121A%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=National%20History%20Museum%20of%20Moldova%2C%20Strada%2031%20August%201989%20121A%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>בית הכנסת חב"ד ⭐ 4.8 (314) <span class="act-optional">אופציה</span></h3><div class="addr">Habad Liubavici 8, כ-600 מ' מהמלון | <a href="tel:+37322541023" dir="ltr">+373 22 541 023</a></div><div class="desc">הקהילה היהודית בעיר. ביקור נעים למי שרוצה. לתאם מראש.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Chabad%20Synagogue%2C%20Strada%20Habad%20Liubavici%208%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Chabad%20Synagogue%2C%20Strada%20Habad%20Liubavici%208%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><h2 class="sec">💡 עוד רעיונות</h2><div class="card"><h3>Zaxi, מסעדת גג ⭐ 4.4 (732)</h3><div class="addr">Varlaam 77, קומה 8 במלון Radisson, כ-100 מ' | <a href="tel:+37378201210" dir="ltr">+373 782 01 210</a></div><div class="desc">נוף לכל העיר ואוכל אסיאתי. 18:00–2:00. יקר, ובהמשך הערב יש DJ, לכן להגיע ב-18:00. מבקר התלונן על עישון במרפסת, לבקש שולחן בפנים.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Zaxi%2C%20Strada%20Mitropolit%20Varlaam%2077%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Zaxi%2C%20Strada%20Mitropolit%20Varlaam%2077%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Grill House ⭐ 4.7 (998)</h3><div class="addr">Armenească 24 | <a href="tel:+37379000071" dir="ltr">+373 790 00 071</a></div><div class="desc">בשרים וסטייקים, אווירה שקטה, ולפי מבקר יש פסנתרן. 11:00–24:00.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Grill%20House%2C%20Strada%20Armeneasca%2024%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Grill%20House%2C%20Strada%20Armeneasca%2024%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Eli-Pili ⭐ 4.5 (3,610)</h3><div class="addr">București 68 | <a href="tel:+37379222240" dir="ltr">+373 792 22 240</a></div><div class="desc">בורשט, כיסונים ומנות קטנות, במחיר נוח. 9:00–6:00.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Eli-Pili%2C%20Strada%20Bucuresti%2068%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Eli-Pili%2C%20Strada%20Bucuresti%2068%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>Nuovo Casino</h3><div class="addr">בתוך מלון Radisson, כ-100 מ'</div><div class="desc">ערב קצר למי שאוהב. חובה דרכון פיזי.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Nuovo%20Casino%2C%20Strada%20Mitropolit%20Varlaam%2077%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Nuovo%20Casino%2C%20Strada%20Mitropolit%20Varlaam%2077%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="warn-box"><b>פחות מתאים עם קלנועית:</b> מסעדת Taifas נמצאת במרתף, ובאורחיי הישן (Orheiul Vechi) השטח סלעי ותלול.</div></div><div class="main-panel" id="panel-shop"><div class="card"><h3>MallDova</h3><div class="addr">Arborilor 21 | <a href="tel:+37379603205" dir="ltr">+373 796 03 205</a></div><div class="desc">הקניון המרכזי, מקורה ומחומם. 10:00–22:00.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Shopping%20MallDova%2C%20Strada%20Arborilor%2021%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shopping%20MallDova%2C%20Strada%20Arborilor%2021%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>ליד המלון</h3><div class="addr">Pușkin 32</div><div class="desc">לפי אורחים, יש מרכז קניות וסופר באותו בניין. נוח למים, פירות וחטיפים.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Bristol%20Central%20Park%20Hotel%2C%20Strada%20Puskin%2032%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bristol%20Central%20Park%20Hotel%2C%20Strada%20Puskin%2032%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>שוק חג המולד</h3><div class="addr">הכיכר המרכזית</div><div class="desc">מזכרות, אוכל רחוב ויין חם. להגיע ביום חמישי, כי יש פרסומים שהוא נסגר ב-8.1.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Piata%20Marii%20Adunari%20Nationale%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Piata%20Marii%20Adunari%20Nationale%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>יין הביתה</h3><div class="addr">ביקבים</div><div class="desc">לקנות בחנות היקב ולארוז במזוודה שנשלחת, לא בתיק יד. לפני שקונים הרבה, לבדוק את מכסת הפטור ממכס.</div></div><div class="card"><h3>💱 כסף</h3><div class="addr"></div><div class="desc">להביא יורו או דולר בשטרות נקיים, לא שקלים. להחליף בבנק maib, Ștefan cel Mare 134, ולשמור מזומן קטן לנהגים.</div></div></div><div class="main-panel" id="panel-rain"><div class="card"><h3>🌦️ מזג אוויר</h3><div class="desc">בינואר קר, עם אפשרות לשלג וקרח. ב-1–2.1 התחזית כ-8–9° ביום. לבדוק שוב ב-4.1:</div><div class="btns"><a class="map-btn" href="https://www.accuweather.com/en/md/chisinau/324505/weather-forecast/324505" target="_blank" rel="noopener">AccuWeather קישינב</a></div></div><div class="warn-box"><b>כלל אחד:</b> יש קרח או שלג על המדרכה? לא יוצאים עם הקלנועית. נוסעים מדלת לדלת.</div><div class="card"><h3>חמישי 7.1</h3><div class="addr">במקום פארק ושוק</div><div class="desc">קפה ומאפים ב-La Plăcinte, וסיבוב קצר בקתדרלה אם הדרך נקייה. לשאול על כניסה בלי מדרגות.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Placinte%2C%20Strada%20Puskin%2033%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>שישי 8.1</h3><div class="addr">הספא מקורה</div><div class="desc">אין צורך לשנות. אם Nobil סגור בחג: Spa Termal, או הספא ב-Radisson אם אישרו מראש אורחים מבחוץ. אם הכול סגור: קפה וסיבוב בקניון MallDova.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Radisson%20Blu%20Leogrand%20Hotel%2C%20Strada%20Mitropolit%20Varlaam%2077%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Radisson%20Blu%20Leogrand%20Hotel%2C%20Strada%20Mitropolit%20Varlaam%2077%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>שבת 9.1</h3><div class="addr">במקום פארק Valea Morilor</div><div class="desc">להישאר עוד במוזיאון, או לעבור למוזיאון לאמנות (10:00–18:00).</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=National%20Museum%20of%20Fine%20Arts%2C%20Strada%2031%20August%201989%20115%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=National%20Museum%20of%20Fine%20Arts%2C%20Strada%2031%20August%201989%20115%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>ראשון 10.1</h3><div class="addr">Castel Mimi בשלג</div><div class="desc">הסיור ברובו בפנים, אבל הדרך כ-40 ק"מ. אם יש אזהרת כביש, לוותר, וללכת במקום זה למוזיאון ההיסטוריה (10:00–17:00).</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Castel%20Mimi%2C%20Strada%20Dacia%201%2C%20Bulboaca%2C%20Moldova&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Castel%20Mimi%2C%20Strada%20Dacia%201%2C%20Bulboaca%2C%20Moldova" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>שני 11.1</h3><div class="addr">במקום Dendrarium</div><div class="desc">ישר לקניון MallDova.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Shopping%20MallDova%2C%20Strada%20Arborilor%2021%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shopping%20MallDova%2C%20Strada%20Arborilor%2021%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>שלישי 12.1</h3><div class="addr">Cricova</div><div class="desc">הסיור עצמו מתחת לאדמה. אם יש אזהרת כביש, להתקשר ליקב לדחות או לבטל, וללכת למוזיאון ההיסטוריה (10:00–17:00).</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=Cricova%20Winery%2C%20Strada%20Chisinaului%20124%2C%20Cricova%2C%20Moldova&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Cricova%20Winery%2C%20Strada%20Chisinaului%20124%2C%20Cricova%2C%20Moldova" target="_blank" rel="noopener">🗺️ מפות</a></div></div><div class="card"><h3>רביעי 13.1</h3><div class="addr">יום הטיסה</div><div class="desc">המוזיאון לאמנות מקורה. בשלג יוצאים לשדה חצי שעה מוקדם יותר.</div><div class="btns"><a class="waze-btn" href="https://waze.com/ul?q=National%20Museum%20of%20Fine%20Arts%2C%20Strada%2031%20August%201989%20115%2C%20Chisinau&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=National%20Museum%20of%20Fine%20Arts%2C%20Strada%2031%20August%201989%20115%2C%20Chisinau" target="_blank" rel="noopener">🗺️ מפות</a></div></div></div></main>
 <script>
-  document.querySelectorAll('.tabbtn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('active'));
-      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(btn.dataset.tab).classList.add('active');
-    });
-  });
-</script>
-
-</body>
-</html>
+document.querySelectorAll('.main-tab-btn').forEach(btn=>btn.addEventListener('click',()=>{
+document.querySelectorAll('.main-tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.main-panel').forEach(p=>p.classList.remove('active'));
+btn.classList.add('active');document.getElementById('panel-'+btn.dataset.main).classList.add('active');
+const ib=document.querySelector('.infobar'),y=ib.offsetTop+ib.offsetHeight;if(window.scrollY>y)window.scrollTo({top:y,behavior:'instant'});
+if(btn.dataset.main==='itinerary')markDay();}));
+const dayLinks=[...document.querySelectorAll('#dayTabs .tab-btn')];const dayPanels=dayLinks.map(a=>document.querySelector(a.getAttribute('href')));let currentDay=-1;
+function markDay(){if(!dayPanels[0].offsetParent)return;let n=0;dayPanels.forEach((d,k)=>{if(d.getBoundingClientRect().top<=140)n=k;});
+if(n===currentDay)return;currentDay=n;dayLinks.forEach((a,k)=>a.classList.toggle('active',k===n));
+const bar=document.getElementById('dayTabs'),b=bar.getBoundingClientRect(),t=dayLinks[n].getBoundingClientRect();bar.scrollLeft+=(t.left+t.width/2)-(b.left+b.width/2);}
+window.addEventListener('scroll',markDay,{passive:true});markDay();
+document.getElementById('copyBtn').addEventListener('click',async e=>{const m=document.getElementById('msg');try{await navigator.clipboard.writeText(m.textContent);e.target.textContent='✅ הועתק';}catch(_){const r=document.createRange();r.selectNodeContents(m);const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent='הטקסט סומן, להעתיק ידנית';}});
+</script></body></html>
